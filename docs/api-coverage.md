@@ -1,13 +1,13 @@
 # librime API coverage
 
 This crate calls **102 of 125 non-deprecated native functions (81.6%)** in
-librime `1.19.2-xbuild.1`. Of the 23 unused functions, [three overlap](#intentional-overlap)
+librime `1.19.2.20270102`. Of the 23 unused functions, [three overlap](#intentional-overlap)
 with existing Rust APIs and [one is a native stub](#native-stub).
 
 | Native table | Used | Unused | Coverage |
 | --- | ---: | ---: | ---: |
-| [RimeApi](https://github.com/rime-rs/librime/blob/1.19.2-xbuild.1/src/rime_api.h) | 74 / 93 | 19 | 79.6% |
-| [RimeLeversApi](https://github.com/rime-rs/librime/blob/1.19.2-xbuild.1/src/rime_levers_api.h) | 28 / 32 | 4 | 87.5% |
+| [RimeApi](https://github.com/rime-rs/librime/blob/1.19.2.20270102/src/rime_api.h) | 74 / 93 | 19 | 79.6% |
+| [RimeLeversApi](https://github.com/rime-rs/librime/blob/1.19.2.20270102/src/rime_levers_api.h) | 28 / 32 | 4 | 87.5% |
 
 **Used** includes calls made internally and by `Drop`. A single Rust method
 can use several native functions. For example, `Session::candidates` opens,
@@ -112,13 +112,13 @@ would duplicate data or work already available through the safe API.
 
 | Native function | Existing route |
 | --- | --- |
-| `candidate_list_begin` | [librime starts at index zero](https://github.com/rime-rs/librime/blob/1.19.2-xbuild.1/src/rime_api_impl.h#L395-L398). Use `session.candidates(0, limit)`. |
+| `candidate_list_begin` | [librime starts at index zero](https://github.com/rime-rs/librime/blob/1.19.2.20270102/src/rime_api_impl.h#L395-L398). Use `session.candidates(0, limit)`. |
 | `get_schema_id` | The available scheme list already supplies the ID. [The wrapper copies it](../src/settings.rs) into `Schema::id`. |
 | `get_schema_name` | The same list supplies `Schema::name`. The enabled list contains IDs only. |
 
 ## Native stub
 
-The pinned [switcher implementation](https://github.com/rime-rs/librime/blob/1.19.2-xbuild.1/src/rime/lever/switcher_settings.cc#L47-L50)
+The pinned [switcher implementation](https://github.com/rime-rs/librime/blob/1.19.2.20270102/src/rime/lever/switcher_settings.cc#L47-L50)
 always returns false from `set_hotkeys`. It remains in the denominator because
 the header declares it and does not mark it deprecated.
 

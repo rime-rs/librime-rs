@@ -6,8 +6,8 @@ with existing Rust APIs and [one is a native stub](#native-stub).
 
 | Native table | Used | Unused | Coverage |
 | --- | ---: | ---: | ---: |
-| [RimeApi](https://github.com/kaitoulapin/librime/blob/1.19.2-xbuild.1/src/rime_api.h) | 74 / 93 | 19 | 79.6% |
-| [RimeLeversApi](https://github.com/kaitoulapin/librime/blob/1.19.2-xbuild.1/src/rime_levers_api.h) | 28 / 32 | 4 | 87.5% |
+| [RimeApi](https://github.com/rime-rs/librime/blob/1.19.2-xbuild.1/src/rime_api.h) | 74 / 93 | 19 | 79.6% |
+| [RimeLeversApi](https://github.com/rime-rs/librime/blob/1.19.2-xbuild.1/src/rime_levers_api.h) | 28 / 32 | 4 | 87.5% |
 
 **Used** includes calls made internally and by `Drop`. A single Rust method
 can use several native functions. For example, `Session::candidates` opens,
@@ -99,7 +99,7 @@ limitations without committing to a release plan.
 | Configuration trees | `config_get_item`, `config_set_item`, `config_clear`, `config_create_list`, `config_create_map` | Traverse lists and maps by path. |
 | Configuration signatures | `config_update_signature` | Save customizations through levers. |
 | Sessions | `cleanup_all_sessions` | Close individual sessions or stop an owned runtime. |
-| State labels | `get_state_label_abbreviated` | Use `Session::state_label` for full labels. Older SDKs [can dereference null](https://github.com/kaitoulapin/librime/blob/1.19.0-xbuild.2/src/rime/switches.cc#L149-L157) for a non-scalar abbreviation. |
+| State labels | `get_state_label_abbreviated` | Use `Session::state_label` for full labels. Older SDKs [can dereference null](https://github.com/rime-rs/librime/blob/1.19.0-xbuild.2/src/rime/switches.cc#L149-L157) for a non-scalar abbreviation. |
 | Candidate actions | `delete_candidate`, `delete_candidate_on_current_page` | Highlight or select by page or full-list index. Deletion is unavailable. |
 | Candidate preview | `get_candidate_preview`, `free_candidate_preview` | `Context::commit_preview` provides the composition's commit text. A highlighted candidate has a separate preview API. |
 | Modules and logs | `register_module`, `set_log_handler` | Select installed modules and configure logging through `Traits`. |
@@ -112,13 +112,13 @@ would duplicate data or work already available through the safe API.
 
 | Native function | Existing route |
 | --- | --- |
-| `candidate_list_begin` | [librime starts at index zero](https://github.com/kaitoulapin/librime/blob/1.19.2-xbuild.1/src/rime_api_impl.h#L395-L398). Use `session.candidates(0, limit)`. |
+| `candidate_list_begin` | [librime starts at index zero](https://github.com/rime-rs/librime/blob/1.19.2-xbuild.1/src/rime_api_impl.h#L395-L398). Use `session.candidates(0, limit)`. |
 | `get_schema_id` | The available scheme list already supplies the ID. [The wrapper copies it](../src/settings.rs) into `Schema::id`. |
 | `get_schema_name` | The same list supplies `Schema::name`. The enabled list contains IDs only. |
 
 ## Native stub
 
-The pinned [switcher implementation](https://github.com/kaitoulapin/librime/blob/1.19.2-xbuild.1/src/rime/lever/switcher_settings.cc#L47-L50)
+The pinned [switcher implementation](https://github.com/rime-rs/librime/blob/1.19.2-xbuild.1/src/rime/lever/switcher_settings.cc#L47-L50)
 always returns false from `set_hotkeys`. It remains in the denominator because
 the header declares it and does not mark it deprecated.
 

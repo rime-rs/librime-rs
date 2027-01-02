@@ -1,7 +1,7 @@
 # rime-api-xbuild
 
 Safe Rust bindings for the maintainer's
-[librime fork](https://github.com/kaitoulapin/librime). Native SDK setup is handled by
+[librime fork](https://github.com/rime-rs/librime). Native SDK setup is handled by
 [`librime-sys-xbuild`](https://docs.rs/librime-sys-xbuild); no vendored bindings
 are needed in the application.
 

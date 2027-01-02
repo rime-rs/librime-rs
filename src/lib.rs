@@ -7,7 +7,7 @@
 //! # Default SDK and upstream compatibility
 //!
 //! Native SDK provisioning is handled by `librime-sys-xbuild`, which defaults
-//! to the [maintainer's librime fork](https://github.com/kaitoulapin/librime).
+//! to the [maintainer's librime fork](https://github.com/rime-rs/librime).
 //! The fork includes patches not submitted to upstream, so engine behavior may
 //! differ from official librime. This crate prioritizes the fork's requirements;
 //! upstream compatibility is not a primary goal or a guarantee.
